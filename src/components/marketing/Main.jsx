@@ -45,6 +45,39 @@ const steps2 = [
     },
 ];
 
+
+const steps3 = [
+    {
+        number: "01",
+        category: "STUDENTS",
+        title: "Go beyond the grade.",
+        description:
+            "Build clearer arguments and learn from every assignment.",
+    },
+    {
+        number: "02",
+        category: "JOB SEEKERS",
+        title: "Make your first impression.",
+        description:
+            "Turn your experience into a resume that tells your story.",
+    },
+    {
+        number: "03",
+        category: "PROFESSIONALS",
+        title: "Get the green light.",
+        description:
+            "Bring clarity and conviction to proposals and reports.",
+    },
+    {
+        number: "04",
+        category: "WRITERS",
+        title: "Find your strongest voice.",
+        description:
+            "Keep your ideas original. Make your message land.",
+    },
+];
+
+
 const Main = () => {
     return (
         <div>
@@ -99,69 +132,124 @@ const Main = () => {
             </section>
 
             {/* what we offer */}
-           
-{/* What we offer */}
-<section className="bg-[#F7F8F5] px-6 py-20 sm:px-8 lg:px-12">
-  <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
-    {/* Left Content */}
-    <div className="max-w-xl">
-      <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#477A62]">
-        More than a grammar check
-      </p>
+            {/* What we offer */}
+            <section className="bg-[#F7F8F5] px-6 py-20 sm:px-8 lg:px-12">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
-      <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#193D32] sm:text-4xl lg:text-5xl">
-        Feedback that sees the bigger picture.
-      </h2>
+                    {/* Left Content */}
+                    <div className="max-w-xl">
+                        <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#477A62]">
+                            More than a grammar check
+                        </p>
 
-      <p className="mt-6 max-w-lg text-base leading-8 text-[#64716A]">
-        Keep your voice. Strengthen your message. Get a thoughtful
-        review tailored to your document, not a one-size-fits-all
-        list of corrections.
-      </p>
+                        <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#193D32] sm:text-4xl lg:text-5xl">
+                            Feedback that sees the bigger picture.
+                        </h2>
 
-      <div className="mt-8 flex items-center gap-3">
-        <div className="h-1 w-8 rounded-full bg-[#477A62]" />
-        <span className="text-sm font-medium text-[#193D32]">
-          Thoughtful feedback. Meaningful improvements.
-        </span>
-      </div>
-    </div>
+                        <p className="mt-6 max-w-lg text-base leading-8 text-[#64716A]">
+                            Keep your voice. Strengthen your message. Get a thoughtful
+                            review tailored to your document, not a one-size-fits-all
+                            list of corrections.
+                        </p>
 
-    {/* Right Feature Cards */}
-    <div className="flex flex-col gap-4">
-      {steps2.map((step) => (
-        <div
-          key={step.number}
-          className="group flex items-center gap-5 rounded-2xl border border-[#E6EDE7] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#477A62]/50 hover:shadow-lg hover:shadow-[#193D32]/5 sm:p-7"
-        >
-          {/* Number */}
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E6EDE7] text-base font-bold text-[#193D32] transition-colors duration-300 group-hover:bg-[#193D32] group-hover:text-white">
-            {step.number}
-          </div>
+                        <div className="mt-8 flex items-center gap-3">
+                            <div className="h-1 w-8 rounded-full bg-[#477A62]" />
+                            <span className="text-sm font-medium text-[#193D32]">
+                                Thoughtful feedback. Meaningful improvements.
+                            </span>
+                        </div>
+                    </div>
 
-          {/* Content */}
-          <div className="flex-1">
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-lg font-semibold text-[#193D32]">
-                {step.title}
-              </h3>
+                    {/* Right Feature Cards */}
+                    <div className="flex flex-col gap-4">
+                        {steps2.map((step) => (
+                            <div
+                                key={step.number}
+                                className="group flex items-center gap-5 rounded-2xl border border-[#E6EDE7] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#477A62]/50 hover:shadow-lg hover:shadow-[#193D32]/5 sm:p-7"
+                            >
+                                {/* Number */}
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E6EDE7] text-base font-bold text-[#193D32] transition-colors duration-300 group-hover:bg-[#193D32] group-hover:text-white">
+                                    {step.number}
+                                </div>
 
-            </div>
+                                {/* Content */}
+                                <div className="flex-1">
+                                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                        <h3 className="text-lg font-semibold text-[#193D32]">
+                                            {step.title}
+                                        </h3>
 
-            <p className="text-sm leading-7 text-[#64716A]">
-              {step.description}
-            </p>
-              <span className="text-[10px] font-bold tracking-[0.14em] text-[#477A62]">
-                {step.tagline}
-              </span>
-          </div>
-        </div>
-      ))}
-    </div>
+                                    </div>
 
-  </div>
-</section>
+                                    <p className="text-sm leading-7 text-[#64716A]">
+                                        {step.description}
+                                    </p>
+                                    <span className="text-[10px] font-bold tracking-[0.14em] text-[#477A62]">
+                                        {step.tagline}
+                                    </span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                </div>
+
+            </section>
+
+            {/* For who and what benefits they can get */}
+            <section className="bg-white px-6 py-20 sm:px-8 lg:px-12">
+                <div className="mx-auto max-w-7xl">
+
+                    {/* Section Heading */}
+                    <div className="mb-12 max-w-2xl">
+                        <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#477A62]">
+                            For every next chapter
+                        </p>
+
+                        <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#193D32] sm:text-4xl lg:text-5xl">
+                            Whatever you're writing, move it forward.
+                        </h2>
+
+                        <p className="mt-5 max-w-xl text-base leading-8 text-[#64716A]">
+                            Whatever your goals, get feedback that helps you communicate
+                            with clarity, confidence, and purpose.
+                        </p>
+                    </div>
+
+                    {/* Audience Cards */}
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+                        {steps3.map((step) => (
+                            <div
+                                key={step.number}
+                                className="group flex flex-col rounded-2xl border border-[#E6EDE7] bg-[#F7F8F5] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#477A62] hover:shadow-lg hover:shadow-[#193D32]/5"
+                            >
+                                <p className="text-sm font-semibold tracking-wider text-[#477A62]">
+                                    {step.number} / {step.category}
+                                </p>
+
+                                <h3 className="mt-6 text-xl font-semibold text-[#193D32]">
+                                    {step.title}
+                                </h3>
+
+                                <p className="mt-3 text-sm leading-6 text-[#64716A]">
+                                    {step.description}
+                                </p>
+
+                                <div className="mt-auto pt-8">
+                                    <div className="h-1 w-10 rounded-full bg-[#DCE6DE] transition-all duration-300 group-hover:w-16 group-hover:bg-[#477A62]" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+
+
+                </div>
+            </section>
+
 
         </div>
     );
