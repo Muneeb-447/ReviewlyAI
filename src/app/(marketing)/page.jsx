@@ -1,7 +1,7 @@
 
 import React from "react";
 import Main from "@/components/marketing/Main";
-
+import Closing from "@/components/marketing/Closing";
 import Hero from "@/components/marketing/Hero";
 const Page = () => {
   return (
@@ -10,7 +10,7 @@ const Page = () => {
       {/* Hero Section */}
       <Hero/>
       <Main />
-   
+   <Closing />
 
     </main>
   );
