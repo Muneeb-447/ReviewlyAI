@@ -1,8 +1,29 @@
 import React from 'react'
+import AddDocument from '@/components/homepage/AddDocument'
+import ReviewOptions from '@/components/homepage/ReviewOptions'
 const page = () => {
   return (
-    <div className="text-center text-2xl">
-      hellojjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+    <div className="">
+
+    <h2 className="px-5 pt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-[#193D32] sm:text-lg lg:text-xl">
+  Bring your document. Tell us what matters.{" "}
+  <span className="text-[#477A62]">Let’s make it better.</span>
+</h2>
+
+      <div className="grid grid-cols-5 gap-4 p-4">
+
+        <div className="col-span-3">
+
+          <AddDocument className="" />
+        </div>
+
+        <div className="col-span-2">
+
+          <ReviewOptions className="" />
+        </div>
+
+
+      </div>
     </div>
   )
 }
