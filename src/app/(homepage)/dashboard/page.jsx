@@ -3,9 +3,9 @@ import AddDocument from '@/components/homepage/AddDocument'
 import ReviewOptions from '@/components/homepage/ReviewOptions'
 const page = () => {
   return (
-    <div className="">
+    <div className="bg-[#f7f8f5]">
 
-    <h2 className="px-5 pt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-[#193D32] sm:text-lg lg:text-xl">
+    <h2 className="px-5 pt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-[#193D32] sm:text-lg lg:text-xl ">
   Bring your document. Tell us what matters.{" "}
   <span className="text-[#477A62]">Let’s make it better.</span>
 </h2>

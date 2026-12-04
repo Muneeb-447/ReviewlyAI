@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { X } from "lucide-react";
 import { FileText, Upload, ClipboardPaste, FileUp } from "lucide-react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,6 +11,36 @@ import { Textarea } from "@/components/ui/textarea";
 
 const AddDocument = () => {
   const [activeTab, setActiveTab] = useState("upload");
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [error, setError] = useState("");
+  const fileInputRef = useRef(null);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return;
+
+    const allowedExtensions = ["pdf", "docx"];
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!allowedExtensions.includes(extension)) {
+      setError("Please select a PDF or DOCX file.");
+      setSelectedFile(null);
+      e.target.value = "";
+      return;
+    }
+
+    setError("");
+    setSelectedFile(file);
+  }
+
+  const removeFile = () => {
+    setSelectedFile(null);
+    setError("");
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
 
   return (
     <section className="space-y-5 rounded-2xl border border-[#DCE6DE] bg-white p-5 shadow-sm">
@@ -18,11 +49,11 @@ const AddDocument = () => {
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6EDE7] text-sm font-bold text-[#193D32]">
           01
         </span>
-      
-          <h2 className="text-lg font-semibold text-[#193D32]">
-            Add your document
-          </h2>
-        
+
+        <h2 className="text-lg font-semibold text-[#193D32]">
+          Add your document
+        </h2>
+
       </div>
 
       {/* Document input card */}
@@ -55,7 +86,15 @@ const AddDocument = () => {
                 or browse files from your device
               </p>
 
-              <Button className="mt-5 h-9 rounded-lg bg-[#193D32] px-5 text-xs font-semibold text-white hover:bg-[#285344]">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf,.docx"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+
+              <Button type="button" onClick={() => { fileInputRef.current?.click() }} className="mt-5 h-9 rounded-lg bg-[#193D32] px-5 text-xs font-semibold text-white hover:bg-[#285344]" >
                 <Upload size={15} className="mr-2" />
                 Choose file
               </Button>
@@ -77,6 +116,36 @@ const AddDocument = () => {
               Paste your text directly into the editor.
             </p>
           </TabsContent>
+
+          {selectedFile && (
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-[#DCE6DE] bg-[#F7F8F5] p-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <FileText size={20} className="shrink-0 text-[#477A62]" />
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#193D32]">
+                    {selectedFile.name}
+                  </p>
+                  <p className="text-xs text-[#8A9890]">
+                    {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={removeFile}
+                className="ml-3 rounded-lg p-2 text-[#64716A] hover:bg-[#E6EDE7] hover:text-[#193D32]"
+                aria-label="Remove selected file"
+              >
+                <X size={17} />
+              </button>
+            </div>
+          )}
+
+          {error && (
+            <p className="mt-2 text-sm text-red-600">{error}</p>
+          )}
         </Tabs>
       </div>
     </section>
