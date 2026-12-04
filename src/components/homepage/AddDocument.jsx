@@ -2,19 +2,28 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { X } from "lucide-react";
-import { FileText, Upload, ClipboardPaste, FileUp } from "lucide-react";
-
+import { X, FileText, Upload, ClipboardPaste, FileUp } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
+import useReviewStore from "@/store/reviewStore";
+
 const AddDocument = () => {
-  const [activeTab, setActiveTab] = useState("upload");
-  const [selectedFile, setSelectedFile] = useState(null);
   const [error, setError] = useState("");
   const fileInputRef = useRef(null);
 
+  // Zustand states
+  const selectedFile = useReviewStore((state) => state.selectedFile);
+  const pastedText = useReviewStore((state) => state.pastedText);
+  const inputMode = useReviewStore((state) => state.inputMode);
+
+  // Zustand actions
+  const setSelectedFile = useReviewStore((state) => state.setSelectedFile);
+  const setPastedText = useReviewStore((state) => state.setPastedText);
+  const setInputMode = useReviewStore((state) => state.setInputMode);
+
+  // console.log(pastedText)
   const handleFileChange = (e) => {
     const file = e.target.files?.[0]
     if (!file) return;
@@ -42,6 +51,11 @@ const AddDocument = () => {
     }
   };
 
+    const handleTabChange = (value) => {
+    setInputMode(value);
+    setError("");
+  };
+
   return (
     <section className="space-y-5 rounded-2xl border border-[#DCE6DE] bg-white p-5 shadow-sm">
       {/* Section heading */}
@@ -58,8 +72,9 @@ const AddDocument = () => {
 
       {/* Document input card */}
       <div className="">
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <Tabs value={inputMode} onValueChange={handleTabChange}>
           <TabsList className="grid h-12 w-full grid-cols-2 rounded-xl bg-[#F7F8F5] p-1">
+
             <TabsTrigger value="upload" className="gap-2 rounded-lg h-10 text-sm data-[state=active]:bg-white data-[state=active]:text-[#193D32] data-[state=active]:shadow-sm">
               <Upload size={16} />
               Upload document
@@ -108,6 +123,8 @@ const AddDocument = () => {
           {/* Paste text tab */}
           <TabsContent value="paste" className="mt-5 space-y-3">
             <Textarea
+            value={pastedText}
+            onChange={(e) => setPastedText(e.target.value)}
               placeholder="Paste your document content here..."
               className="min-h-[220px] resize-y rounded-xl border-[#DCE6DE] bg-[#F7F8F5] p-4 text-sm text-[#193D32] placeholder:text-[#9AA69F] focus-visible:ring-[#477A62]"
             />

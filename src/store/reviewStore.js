@@ -2,9 +2,17 @@
 import { create } from "zustand";
 
 const useReviewStore = create((set) => ({
-  // Document
+    // Document
   selectedFile: null,
   pastedText: "",
+  inputMode: "upload",
+
+  
+
+  // Document actions
+  setSelectedFile: (file) => set({ selectedFile: file }),
+  setPastedText: (text) => set({ pastedText: text }),
+  setInputMode: (mode) => set({ inputMode: mode }),
 
   // Review preferences
   category: "Assignment",
@@ -16,10 +24,7 @@ const useReviewStore = create((set) => ({
   isLoading: false,
   error: null,
 
-  // Actions
-  setSelectedFile: (file) => set({ selectedFile: file }),
-
-  setPastedText: (text) => set({ pastedText: text }),
+    // Review option actions
 
   setCategory: (category) => set({ category }),
 
