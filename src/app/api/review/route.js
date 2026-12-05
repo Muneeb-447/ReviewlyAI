@@ -10,14 +10,14 @@ export async function POST(request) {
     // 2. Extract values
     let focusAreas;
 
-  try {
-    focusAreas = JSON.parse(formData.get("focusAreas") || "null");
-  } catch {
-    return Response.json(
-      { success: false, message: "Invalid focus areas format." },
-      { status: 400 }
-    );
-  }
+    try {
+      focusAreas = JSON.parse(formData.get("focusAreas") || "null");
+    } catch {
+      return Response.json(
+        { success: false, message: "Invalid focus areas format." },
+        { status: 400 }
+      );
+    }
     const inputMode = formData.get("inputMode");
     const category = formData.get("category");
     const instructions = formData.get("instructions");
@@ -45,7 +45,9 @@ export async function POST(request) {
     }
     const validatedData = result.data;
 
-     // 4. Extract document text
+
+
+    // 4. Extract document text
     let documentText;
 
     if (validatedData.inputMode === "upload") {
@@ -75,9 +77,9 @@ export async function POST(request) {
       );
     }
 
-   
 
-     // 6. Generate AI review
+
+    // 6. Generate AI review
     const review = await generateReview({
       documentText,
       category: validatedData.category,
@@ -85,10 +87,15 @@ export async function POST(request) {
       instructions: validatedData.instructions,
     });
 
+
+    const fileName = validatedData.inputMode === "upload" ? validatedData.file.name.replace(/\.[^/.]+$/, "").toLowerCase() : "Untitled Document";
+
+    console.log("kawai :", review)
+    
     // 7. Return AI response
     return Response.json({
       success: true,
-      data: review,
+      data: { name: fileName, ...review },
     });
 
   } catch (error) {

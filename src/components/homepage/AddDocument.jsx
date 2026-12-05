@@ -30,6 +30,7 @@ const AddDocument = () => {
 
     const allowedExtensions = ["pdf", "docx"];
     const extension = file.name.split(".").pop().toLowerCase();
+    console.log(file.name)
 
     if (!allowedExtensions.includes(extension)) {
       setError("Please select a PDF or DOCX file.");

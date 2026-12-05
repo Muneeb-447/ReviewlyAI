@@ -113,15 +113,6 @@ const ReviewOptions = () => {
         );
       }
 
-
-      // if (!response.ok) {
-      //   throw new Error(
-      //     data.message ||
-      //     JSON.stringify(data.errors) ||
-      //     "Failed to submit your document."
-      //   );
-      // }
-
       setReviewResult(data.data);
       // Store API response
       setReviewResult(data);
