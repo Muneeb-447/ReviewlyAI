@@ -37,13 +37,16 @@ const ReviewOptions = () => {
   const selectedFile = useReviewStore((state) => state.selectedFile);
   const pastedText = useReviewStore((state) => state.pastedText);
   const inputMode = useReviewStore((state) => state.inputMode);
+  const isLoading = useReviewStore((state) => state.isLoading);
 
   // Zustand actions
   const setCategory = useReviewStore((state) => state.setCategory);
   const setFocusAreas = useReviewStore((state) => state.setFocusAreas);
   const setInstructions = useReviewStore((state) => state.setInstructions);
 
-  // console.log(pastedText)
+  const setReviewResult = useReviewStore((state) => state.setReviewResult);
+  const setIsLoading = useReviewStore((state) => state.setIsLoading);
+  const setStoreError = useReviewStore((state) => state.setError);
 
   const handleFocusChange = (id, checked) => {
     setFocusAreas(
@@ -61,7 +64,8 @@ const ReviewOptions = () => {
 
   const canReview = hasDocument && focus.length > 0;
 
-  const handleReview = () => {
+  const handleReview = async () => {
+
     if (!hasDocument) {
       console.log("Please upload a document or paste some text.");
       return;
@@ -72,16 +76,67 @@ const ReviewOptions = () => {
       return;
     }
 
-    const reviewData = {
-      category,
-      focusAreas: focus,
-      instructions,
-      inputMode,
-      file: inputMode === "upload" ? selectedFile : null,
-      text: inputMode === "paste" ? pastedText.trim() : null,
+    try {
+
+      setIsLoading(true);
+      setStoreError(null);
+      const formData = new FormData();
+
+      // Append review preferences
+      formData.append("inputMode", inputMode);
+      formData.append("category", category);
+      formData.append("focusAreas", JSON.stringify(focus));
+      formData.append("instructions", instructions);
+
+      // Append document input
+      if (inputMode === "upload") {
+        formData.append("file", selectedFile);
+      } else {
+        formData.append("text", pastedText);
+      }
+
+      // Send request to backend
+      const response = await fetch("/api/review", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+
+      console.log("Status:", response.status);
+      console.log("API response:", data);
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Failed to submit your document."
+        );
+      }
+
+
+      // if (!response.ok) {
+      //   throw new Error(
+      //     data.message ||
+      //     JSON.stringify(data.errors) ||
+      //     "Failed to submit your document."
+      //   );
+      // }
+
+      setReviewResult(data.data);
+      // Store API response
+      setReviewResult(data);
+
+      console.log("API Response:", data);
+
+    } catch (error) {
+      setStoreError(error.message);
+      console.error("Review error:", error);
+
+    } finally {
+      setIsLoading(false);
     }
 
-     console.log("Review data:", reviewData);
+
   }
   return (
     <section className="space-y-5 bg-white border rounded-2xl border-[#DCE6DE] p-5 shadow-sm">
@@ -119,8 +174,8 @@ const ReviewOptions = () => {
                   type="button"
                   onClick={() => setCategory(item)}
                   className={`flex h-10 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium transition-all duration-200 ${isSelected
-                      ? "border-[#A9C5B2] bg-[#E6EDE7] text-[#193D32]"
-                      : "border-[#DCE6DE] bg-white text-[#64716A] hover:border-[#A9C5B2] hover:bg-[#F7F8F5]"
+                    ? "border-[#A9C5B2] bg-[#E6EDE7] text-[#193D32]"
+                    : "border-[#DCE6DE] bg-white text-[#64716A] hover:border-[#A9C5B2] hover:bg-[#F7F8F5]"
                     }`}
                 >
                   {isSelected && <Check size={15} />}
@@ -148,8 +203,8 @@ const ReviewOptions = () => {
                 <label
                   key={item.id}
                   className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-all duration-200 ${isSelected
-                      ? "border-[#A9C5B2] bg-[#F7F8F5]"
-                      : "border-[#DCE6DE] bg-white hover:bg-[#F7F8F5]"
+                    ? "border-[#A9C5B2] bg-[#F7F8F5]"
+                    : "border-[#DCE6DE] bg-white hover:bg-[#F7F8F5]"
                     }`}
                 >
                   <Checkbox
@@ -194,13 +249,13 @@ const ReviewOptions = () => {
 
         {/* Review button */}
         <Button
-        
-          disabled={!canReview}
+
+          disabled={!canReview || isLoading}
           onClick={handleReview}
           className="h-11 w-full gap-2 rounded-xl bg-[#193D32] text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#285344] disabled:cursor-not-allowed"
         >
           <Sparkles size={17} />
-          Review my document
+          {isLoading ? "Submitting..." : "Review my document"}
         </Button>
       </div>
     </section>
