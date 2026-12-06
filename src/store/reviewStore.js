@@ -6,6 +6,7 @@ const useReviewStore = create((set) => ({
   selectedFile: null,
   pastedText: "",
   inputMode: "upload",
+  documentText: "",
 
   
 
@@ -37,6 +38,7 @@ const useReviewStore = create((set) => ({
   setIsLoading: (isLoading) => set({ isLoading }),
 
   setError: (error) => set({ error }),
+  setDocumentText: (text) => set({ documentText: text }),
 
   resetReview: () =>
     set({

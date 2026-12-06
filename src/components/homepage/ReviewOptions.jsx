@@ -48,6 +48,9 @@ const ReviewOptions = () => {
   const setIsLoading = useReviewStore((state) => state.setIsLoading);
   const setStoreError = useReviewStore((state) => state.setError);
 
+  const documentText = useReviewStore((state) => state.documentText);
+  const setDocumentText = useReviewStore( (state) => state.setDocumentText );
+
   const handleFocusChange = (id, checked) => {
     setFocusAreas(
       checked
@@ -114,8 +117,7 @@ const ReviewOptions = () => {
       }
 
       setReviewResult(data.data);
-      // Store API response
-      setReviewResult(data);
+      setDocumentText(data.data.documentText);
 
       console.log("API Response:", data);
 

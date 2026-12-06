@@ -77,25 +77,38 @@ export async function POST(request) {
       );
     }
 
-
+console.log(documentText)
 
     // 6. Generate AI review
-    const review = await generateReview({
-      documentText,
-      category: validatedData.category,
-      focusAreas: validatedData.focusAreas,
-      instructions: validatedData.instructions,
-    });
+   const review = await generateReview({
+  documentText,
+  category: validatedData.category,
+  focusAreas: validatedData.focusAreas,
+  instructions: validatedData.instructions,
+});
+
+const returnedAreas = review.focusAreaFeedback.map(
+  (item) => item.focusArea
+);
+
+const selectedAreas = validatedData.focusAreas;
+
+if (
+  returnedAreas.length !== selectedAreas.length ||
+  selectedAreas.some((area) => !returnedAreas.includes(area))
+) {
+  throw new Error("AI returned an invalid focus area structure.");
+}
 
 
     const fileName = validatedData.inputMode === "upload" ? validatedData.file.name.replace(/\.[^/.]+$/, "").toLowerCase() : "Untitled Document";
 
-    console.log("kawai :", review)
+    // console.log("kawai :", review)
     
     // 7. Return AI response
     return Response.json({
       success: true,
-      data: { name: fileName, ...review },
+      data: { name: fileName , documentText, ...review },
     });
 
   } catch (error) {

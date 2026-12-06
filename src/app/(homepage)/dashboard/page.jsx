@@ -1,6 +1,7 @@
 import React from 'react'
 import AddDocument from '@/components/homepage/AddDocument'
 import ReviewOptions from '@/components/homepage/ReviewOptions'
+import ReviewFeedback from '@/components/homepage/ReviewFeedback'
 const page = () => {
   return (
     <div className="bg-[#f7f8f5]">
@@ -24,6 +25,11 @@ const page = () => {
 
 
       </div>
+
+<div className="p-4 pb-8">
+
+      <ReviewFeedback />
+</div>
     </div>
   )
 }
