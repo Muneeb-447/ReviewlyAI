@@ -107,9 +107,6 @@ const ReviewOptions = () => {
       const data = await response.json();
 
 
-      console.log("Status:", response.status);
-      console.log("API response:", data);
-
       if (!response.ok) {
         throw new Error(
           data.message || "Failed to submit your document."

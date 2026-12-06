@@ -1,19 +1,29 @@
 
 "use client";
 
-import React from "react";
+import { useState } from "react";
+
 import useReviewStore from "@/store/reviewStore";
 import { exportReview } from "@/lib/utils/export-review";
-import {generateImprovementPrompt} from '@/lib/ai/generate-prompt'
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-
+import {WandSparkles} from 'lucide-react'
+import PromptCard from '@/components/homepage/PromptCard'
 const ReviewFeedback = () => {
   const reviewResult = useReviewStore((state) => state.reviewResult);
+  const documentText = useReviewStore((state) => state.documentText);
+  const category = useReviewStore((state) => state.category);
+
+  const [isGeneratingPrompt, setIsGeneratingPrompt] = useState(false);
+  const [generatedPrompt, setGeneratedPrompt] = useState("");
+  const [promptError, setPromptError] = useState("");
+
+  const [isPromptDialogOpen, setIsPromptDialogOpen] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   
 
   if (!reviewResult) return null;
@@ -22,9 +32,47 @@ const ReviewFeedback = () => {
 
   const formatTitle = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 
-  function generatePrompt() {
-    generateImprovementPrompt()
+  async function handleGeneratePrompt() {
+    setIsGeneratingPrompt(true);
+    setPromptError("");
+
+    try {
+      const response = await fetch("/api/generate-prompt", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          reviewResult,
+          documentText,
+          category,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to generate prompt.");
+      }
+
+      setGeneratedPrompt(data.data.prompt);
+      setIsCopied(false);
+      setIsPromptDialogOpen(true);
+    } catch (error) {
+      setPromptError(error.message);
+    } finally {
+      setIsGeneratingPrompt(false);
+    }
   }
+
+  const handleCopyPrompt = async () => {
+  try {
+    await navigator.clipboard.writeText(generatedPrompt);
+    setIsCopied(true);
+  } catch (error) {
+    console.error("Failed to copy prompt:", error);
+  }
+};
 
   return (
     <section className="rounded-2xl border border-[#E6EDE7] bg-white p-5 shadow-sm sm:p-7 lg:p-8">
@@ -51,11 +99,21 @@ const ReviewFeedback = () => {
             Export review
           </button>
 
-          <button onClick={()=>generatePrompt()} className="rounded-xl bg-[#193D32] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#275342]">
-            Generate Prompt
+          <button
+            onClick={()=>handleGeneratePrompt()}
+            disabled={isGeneratingPrompt}
+            className="rounded-xl bg-[#193D32] px-4 flex items-center gap-2 py-2.5 text-sm font-semibold text-white transition hover:bg-[#275342] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+          <WandSparkles className="size-4" />  {isGeneratingPrompt ? "Generating..." : "Generate Improvement Prompt"}
           </button>
         </div>
       </div>
+
+      {promptError && (
+        <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">
+          {promptError}
+        </p>
+      )}
 
       {/* Performance Snapshot */}
       <div className="py-7">
@@ -328,6 +386,14 @@ const ReviewFeedback = () => {
 
         </Tabs>
       </div>
+
+      <PromptCard
+        open={isPromptDialogOpen}
+        setIsOpen={setIsPromptDialogOpen}
+        prompt={generatedPrompt}
+        isCopied={isCopied}
+        onCopy={handleCopyPrompt}
+      />
     </section>
   );
 };

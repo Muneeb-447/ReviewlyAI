@@ -44,6 +44,8 @@ const useReviewStore = create((set) => ({
     set({
       selectedFile: null,
       pastedText: "",
+      inputMode: "upload",
+      documentText: "",
       category: "Assignment",
       focusAreas: ["clarity", "grammar"],
       instructions: "",
