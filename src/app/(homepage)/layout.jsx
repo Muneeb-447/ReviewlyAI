@@ -1,11 +1,13 @@
-import Sidebar from '@/components/homepage/Sidebar'
+import { auth } from "@/auth";
 import Navbar from '@/components/homepage/Navbar'
-export default function MarketingLayout({ children }) {
+export default async function MarketingLayout({ children }) {
+
+  const session = await auth();
   return (
     <div className="flex">
-    <Sidebar className="" />
+   
     <div className="flex flex-col flex-1">
-<Navbar />
+<Navbar  user={session?.user ?? null} />
       <main>{children}</main>
     </div>
    
