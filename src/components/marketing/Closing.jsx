@@ -1,13 +1,13 @@
 
 "use client";
-
+import Link from "next/link";
 import React, { useState } from "react";
 import { Plus } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
-
+import { useRouter } from "next/navigation";
 const Closing = () => {
   const [activeIndex, setActiveIndex] = useState(null);
-
+const router = useRouter();
   const questions = [
     {
       question: "What can I upload?",
@@ -45,7 +45,7 @@ const Closing = () => {
   return (
     <div>
 
-    <section className="bg-[#193D32] px-6 py-24 sm:px-8 lg:px-12">
+    <section id="faqs" className="bg-[#193D32] px-6 py-24 sm:px-8 lg:px-12 scroll-mt-18">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
 
         {/* Left Content */}
@@ -154,7 +154,9 @@ const Closing = () => {
 
     {/* Right CTA */}
     <div className="flex flex-col items-start lg:items-end">
-      <button className="group flex items-center gap-3 rounded-xl bg-white px-7 py-4 text-base font-semibold text-[#193D32] transition-all duration-300 hover:bg-[#E6EDE7] hover:shadow-lg">
+
+      {/* <Link href="/dashboard"> */}
+      <button onClick={() => router.push("/dashboard")} className="group flex items-center gap-3 rounded-xl bg-white px-7 py-4 text-base font-semibold text-[#193D32] transition-all duration-300 hover:bg-[#E6EDE7] hover:shadow-lg">
         Start your first review
 
         
@@ -164,6 +166,7 @@ const Closing = () => {
 />
       
       </button>
+  {/* </Link> */}
 
       <p className="mt-4 text-sm text-[#A9C5B2] lg:mr-2">
         No credit card needed

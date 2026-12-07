@@ -10,7 +10,7 @@ import {
   FileBarChart,
   Newspaper,
 } from "lucide-react";
-
+import Link from "next/link";
 const Hero = () => {
   return (
      <section className="mx-auto flex w-full max-w-7xl flex-col px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
@@ -46,15 +46,16 @@ const Hero = () => {
 
             {/* Buttons */}
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
-
+    <Link href="/dashboard">
               <button className="flex items-center justify-center gap-2 rounded-xl bg-[#193D32] px-7 py-4 font-semibold text-white shadow-md transition duration-200 hover:scale-[1.02] hover:bg-[#477A62]">
                 Review the document
                 <ArrowRight size={18} />
               </button>
+    </Link>
 
-              <button className="rounded-xl border border-zinc-300 bg-white px-7 py-4 font-semibold text-zinc-700 transition hover:border-[#193D32] hover:bg-[#E6EDE7] hover:text-[#193D32]">
+              {/* <button className="rounded-xl border border-zinc-300 bg-white px-7 py-4 font-semibold text-zinc-700 transition hover:border-[#193D32] hover:bg-[#E6EDE7] hover:text-[#193D32]">
                 See how it works
-              </button>
+              </button> */}
 
             </div>
 

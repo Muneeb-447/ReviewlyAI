@@ -11,7 +11,7 @@ const page = () => {
   <span className="text-[#477A62]">Let’s make it better.</span>
 </h2>
 
-      <div className="grid grid-cols-5 gap-4 p-4">
+      <div className="grid grid-cols-5 gap-6 p-4">
 
         <div className="col-span-3">
 

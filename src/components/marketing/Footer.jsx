@@ -1,5 +1,6 @@
 
 import React from "react";
+import Link from "next/link";
 import {
   FileText,
   ArrowUpRight,
@@ -73,8 +74,8 @@ const Footer = () => {
               Ready to give your document a fresh perspective?
             </p>
 
-            <a
-              href="/review"
+            <Link
+              href="/dashboard"
               className="group mt-5 inline-flex items-center gap-3 rounded-xl bg-[#193D32] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#477A62]"
             >
               Start your first review
@@ -82,7 +83,7 @@ const Footer = () => {
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
-            </a>
+            </Link>
           </div>
         </div>
 

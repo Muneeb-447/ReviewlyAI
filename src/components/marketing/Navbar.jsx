@@ -1,10 +1,12 @@
 
 import { Sparkles } from "lucide-react";
 import Link from "next/link";
+import LoginDialog from "@/components/homepage/LoginDialog";
+
 
 const Navbar = () => {
   return (
-    <nav className="w-full border-b border-[#E6EDE7] bg-[#F7F8F5]">
+    <nav className="sticky top-0  z-50 w-full border-b border-[#E6EDE7] bg-[#F7F8F5]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {/* Logo */}
@@ -29,17 +31,17 @@ const Navbar = () => {
               {item}
             </Link>
           ))}
-        </div>
+        </div> 
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          <button className="rounded-lg px-4 py-2 text-sm font-semibold text-[#193D32] transition-colors hover:bg-[#E6EDE7]">
-            Log in
-          </button>
+         <LoginDialog className="rounded-lg px-4 py-4.5 text-sm font-semibold text-[#193D32] transition-colors hover:bg-[#E6EDE7]" />
 
+<Link href={'/dashboard'}>
           <button className="rounded-lg bg-[#193D32] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#477A62]">
             Get Started
           </button>
+</Link>
         </div>
 
       </div>

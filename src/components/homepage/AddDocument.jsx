@@ -89,16 +89,16 @@ const AddDocument = () => {
 
           {/* Upload tab */}
           <TabsContent value="upload" className="mt-5">
-            <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#C9D9CE] bg-[#F7F8F5] px-5 py-8 text-center transition-colors hover:border-[#477A62]">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#E6EDE7] text-[#477A62]">
-                <FileUp size={23} />
+            <div className="flex min-h-[350px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#C9D9CE] bg-[#F7F8F5] px-5 py-8 text-center transition-colors hover:border-[#477A62]">
+              <div className="mb-4 flex h-15 w-15 items-center justify-center rounded-2xl bg-[#E6EDE7] text-[#477A62]">
+                <FileUp size={33} />
               </div>
 
-              <h3 className="text-sm font-semibold text-[#193D32]">
+              <h3 className="text-base font-semibold text-[#193D32]">
                 Drop your document here
               </h3>
 
-              <p className="mt-2 text-xs text-[#64716A]">
+              <p className="mt-2 text-sm text-[#64716A]">
                 or browse files from your device
               </p>
 
@@ -110,12 +110,12 @@ const AddDocument = () => {
                 className="hidden"
               />
 
-              <Button type="button" onClick={() => { fileInputRef.current?.click() }} className="mt-5 h-9 rounded-lg bg-[#193D32] px-5 text-xs font-semibold text-white hover:bg-[#285344]" >
+              <Button type="button" onClick={() => { fileInputRef.current?.click() }} className="mt-5 h-11 rounded-lg bg-[#193D32] px-6.5 text-xs font-semibold text-white hover:bg-[#285344]" >
                 <Upload size={15} className="mr-2" />
                 Choose file
               </Button>
 
-              <p className="mt-4 text-[11px] text-[#8A9890]">
+              <p className="mt-4 text-[12px] text-[#8A9890]">
                 Supported formats: PDF, DOCX
               </p>
             </div>
@@ -127,7 +127,7 @@ const AddDocument = () => {
             value={pastedText}
             onChange={(e) => setPastedText(e.target.value)}
               placeholder="Paste your document content here..."
-              className="min-h-[220px] resize-y rounded-xl border-[#DCE6DE] bg-[#F7F8F5] p-4 text-sm text-[#193D32] placeholder:text-[#9AA69F] focus-visible:ring-[#477A62]"
+              className="min-h-[320px] resize-y rounded-xl border-[#DCE6DE] bg-[#F7F8F5] p-4 text-sm text-[#193D32] placeholder:text-[#9AA69F] focus-visible:ring-[#477A62]"
             />
 
             <p className="text-right text-xs text-[#8A9890]">

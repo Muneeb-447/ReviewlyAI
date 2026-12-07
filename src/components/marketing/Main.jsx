@@ -83,7 +83,7 @@ const Main = () => {
         <div>
 
             {/* How it works */}
-            <section className="bg-white px-6 py-20 sm:px-8 lg:px-12">
+            <section id="how-it-works" className="bg-white px-6 py-20 sm:px-8 lg:px-12 scroll-mt-18">
                 <div className="mx-auto max-w-7xl">
 
                     {/* Section Heading */}
@@ -134,7 +134,7 @@ const Main = () => {
             {/* what we offer */}
 
             {/* What we offer */}
-            <section className="bg-[#F7F8F5] px-6 py-20 sm:px-8 lg:px-12">
+            <section id="features" className="bg-[#F7F8F5] px-6 py-20 scroll-mt-18 sm:px-8 lg:px-12">
                 <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
                     {/* Left Content */}

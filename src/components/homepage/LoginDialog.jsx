@@ -3,6 +3,7 @@
 
 import { signInWithGoogle } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 import { LockKeyhole, Sparkles } from "lucide-react";
 
 import {
@@ -42,12 +43,12 @@ function GoogleIcon() {
   );
 }
 
-const LoginDialog = () => {
+const LoginDialog = ({className}) => {
   return (
     <Dialog>
       <DialogTrigger
         render={
-          <Button className="h-10 rounded-lg bg-[#193D32] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#285343]">
+          <Button className={cn("bg-transparent", className)}>
             Login
           </Button>
         }
