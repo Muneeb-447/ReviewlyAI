@@ -24,13 +24,13 @@ import {
 
 const Navbar = ({ user = null }) => {
   return (
-    <header className="flex h-[68px] w-full items-center justify-between border-b border-[#DCE6DE] bg-[#F7F8F5] px-6 lg:px-8">
+    <header className="flex min-h-[68px] w-full items-center justify-between gap-3 border-b border-[#DCE6DE] bg-[#F7F8F5] px-4 sm:px-6 lg:px-8">
 
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
+      <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-xs sm:text-sm">
         <span className="font-medium text-[#8A9890]">Workspace</span>
         <span className="text-[#C9D9CE]">/</span>
-        <span className="font-semibold text-[#193D32]">
+        <span className="truncate font-semibold text-[#193D32]">
           Saved reviews
         </span>
       </nav>

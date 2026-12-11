@@ -54,7 +54,7 @@ const LoginDialog = ({className}) => {
         }
       />
 
-      <DialogContent className="isolate gap-6 overflow-hidden rounded-2xl border border-[#DCE6DE] bg-[#FDFEFC] p-7 shadow-xl shadow-[#193D32]/10 sm:max-w-[420px]">
+      <DialogContent className="isolate max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto rounded-2xl border border-[#DCE6DE] bg-[#FDFEFC] p-5 shadow-xl shadow-[#193D32]/10 sm:gap-6 sm:p-7 sm:max-w-[420px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-12 size-44 rounded-full border border-[#193D32]/10 bg-[#193D32]/[0.04]"
@@ -74,7 +74,7 @@ const LoginDialog = ({className}) => {
             <span className="size-1.5 rounded-full bg-[#477A62]" />
             REVIEWLY AI
           </span>
-          <DialogTitle className="text-2xl font-semibold tracking-tight text-[#193D32]">
+          <DialogTitle className="text-xl font-semibold tracking-tight text-[#193D32] sm:text-2xl">
             Welcome to Reviewly AI
           </DialogTitle>
           <DialogDescription className="max-w-[300px] text-sm leading-6 text-[#64716A]">

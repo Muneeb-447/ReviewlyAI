@@ -83,7 +83,7 @@ const Main = () => {
         <div>
 
             {/* How it works */}
-            <section id="how-it-works" className="bg-white px-6 py-20 sm:px-8 lg:px-12 scroll-mt-18">
+            <section id="how-it-works" className="scroll-mt-18 bg-white px-4 py-14 sm:px-8 sm:py-20 lg:px-12">
                 <div className="mx-auto max-w-7xl">
 
                     {/* Section Heading */}
@@ -134,11 +134,11 @@ const Main = () => {
             {/* what we offer */}
 
             {/* What we offer */}
-            <section id="features" className="bg-[#F7F8F5] px-6 py-20 scroll-mt-18 sm:px-8 lg:px-12">
+            <section id="features" className="scroll-mt-18 bg-[#F7F8F5] px-4 py-14 sm:px-8 sm:py-20 lg:px-12">
                 <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
                     {/* Left Content */}
-                    <div className="max-w-xl">
+                    <div className="max-w-xl mx-auto text-center lg:text-left">
                         <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#477A62]">
                             More than a grammar check
                         </p>
@@ -147,13 +147,13 @@ const Main = () => {
                             Feedback that sees the bigger picture.
                         </h2>
 
-                        <p className="mt-6 max-w-lg text-base leading-8 text-[#64716A]">
+                        <p className="mx-auto mt-6 max-w-lg text-base leading-8 text-[#64716A] lg:mx-0">
                             Keep your voice. Strengthen your message. Get a thoughtful
                             review tailored to your document, not a one-size-fits-all
                             list of corrections.
                         </p>
 
-                        <div className="mt-8 flex items-center gap-3">
+                        <div className="mt-8 flex items-center justify-center gap-3 lg:justify-start">
                             <div className="h-1 w-8 rounded-full bg-[#477A62]" />
                             <span className="text-sm font-medium text-[#193D32]">
                                 Thoughtful feedback. Meaningful improvements.
@@ -198,11 +198,11 @@ const Main = () => {
             </section>
 
             {/* For who and what benefits they can get */}
-            <section className="bg-white px-6 py-20 sm:px-8 lg:px-12">
+            <section className="bg-white px-4 py-14 sm:px-8 sm:py-20 lg:px-12">
                 <div className="mx-auto max-w-7xl">
 
                     {/* Section Heading */}
-                    <div className="mb-12 max-w-2xl">
+                    <div className="mx-auto mb-12 max-w-2xl text-center lg:mx-0 lg:text-left">
                         <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#477A62]">
                             For every next chapter
                         </p>
@@ -211,7 +211,7 @@ const Main = () => {
                             Whatever you're writing, move it forward.
                         </h2>
 
-                        <p className="mt-5 max-w-xl text-base leading-8 text-[#64716A]">
+                        <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-[#64716A] lg:mx-0">
                             Whatever your goals, get feedback that helps you communicate
                             with clarity, confidence, and purpose.
                         </p>

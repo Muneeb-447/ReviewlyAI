@@ -29,7 +29,7 @@ const Hero = () => {
             {/* Heading and Description */}
             <div className="flex flex-col gap-4">
 
-              <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-[#193D32] sm:text-5xl lg:text-6xl">
+              <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-[#193D32] sm:text-5xl lg:text-6xl">
                 Your ideas deserve a better first draft.
               </h1>
 
@@ -37,7 +37,7 @@ const Hero = () => {
                 Turn a document into your next breakthrough.
               </h2>
 
-              <p className="max-w-xl text-base leading-8 text-zinc-500 sm:text-lg">
+              <p className="max-w-xl mx-auto  text-base leading-8 text-zinc-500 sm:text-lg">
                 Get thoughtful, actionable feedback on your writing.
                 From the first assignment to the proposal that matters.
               </p>
@@ -46,11 +46,9 @@ const Hero = () => {
 
             {/* Buttons */}
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
-    <Link href="/dashboard">
-              <button className="flex items-center justify-center gap-2 rounded-xl bg-[#193D32] px-7 py-4 font-semibold text-white shadow-md transition duration-200 hover:scale-[1.02] hover:bg-[#477A62]">
+    <Link href="/dashboard" className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#193D32] px-5 py-4 font-semibold text-white shadow-md transition duration-200 hover:scale-[1.02] hover:bg-[#477A62] sm:w-auto sm:px-7">
                 Review the document
                 <ArrowRight size={18} />
-              </button>
     </Link>
 
               {/* <button className="rounded-xl border border-zinc-300 bg-white px-7 py-4 font-semibold text-zinc-700 transition hover:border-[#193D32] hover:bg-[#E6EDE7] hover:text-[#193D32]">
@@ -84,7 +82,7 @@ const Hero = () => {
               <div className="absolute -inset-3 rounded-[2rem] bg-[#E6EDE7]/70 blur-2xl sm:-inset-4" />
 
               {/* Preview container */}
-              <div className="relative aspect-[5/4] min-h-[480px] w-full overflow-hidden rounded-3xl border border-[#D5E2D8] bg-white p-4 shadow-xl sm:min-h-0 sm:p-8">
+              <div className="relative  min-h-[480px] w-full overflow-hidden rounded-3xl border border-[#D5E2D8] bg-white p-4 shadow-xl sm:min-h-0 sm:p-8">
 
                 {/* Preview Header */}
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-4 sm:pb-5">
@@ -94,7 +92,7 @@ const Hero = () => {
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#193D32]">
+                      <p className="text-sm font-semibold text-[#193D32] sm:text-base">
                         Document Review
                       </p>
                       <p className="text-xs text-zinc-400">

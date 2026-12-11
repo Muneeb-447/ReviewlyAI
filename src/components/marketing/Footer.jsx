@@ -16,7 +16,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#F7F8F5] px-6 pb-8 pt-16 sm:px-8 lg:px-12">
+    <footer className="bg-[#F7F8F5] px-4 pb-8 pt-14 sm:px-8 sm:pt-16 lg:px-12">
       <div className="mx-auto max-w-7xl">
 
         {/* Main Footer */}

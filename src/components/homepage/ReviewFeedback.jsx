@@ -75,7 +75,7 @@ const ReviewFeedback = () => {
 };
 
   return (
-    <section className="rounded-2xl border border-[#E6EDE7] bg-white p-5 shadow-sm sm:p-7 lg:p-8">
+    <section className="min-w-0 rounded-2xl border border-[#E6EDE7] bg-white p-4 shadow-sm sm:p-7 lg:p-8">
 
       {/* Header */}
       <div className="flex flex-col justify-between gap-5 border-b border-[#E6EDE7] pb-6 sm:flex-row sm:items-center">
@@ -94,15 +94,15 @@ const ReviewFeedback = () => {
           </p>
         </div>
 
-        <div className="flex gap-2">
-          <button onClick={()=>exportReview(reviewResult)} className="rounded-xl border border-[#DCE5DD] px-4 py-2.5 text-sm font-semibold text-[#193D32] transition hover:bg-[#F7F8F5]">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <button onClick={()=>exportReview(reviewResult)} className="h-10 w-full rounded-xl border border-[#DCE5DD] px-3 text-xs font-semibold text-[#193D32] transition hover:bg-[#F7F8F5] sm:w-auto sm:px-4 sm:text-sm">
             Export review
           </button>
 
           <button
             onClick={()=>handleGeneratePrompt()}
             disabled={isGeneratingPrompt}
-            className="rounded-xl bg-[#193D32] px-4 flex items-center gap-2 py-2.5 text-sm font-semibold text-white transition hover:bg-[#275342] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#193D32] px-3 text-xs font-semibold text-white transition hover:bg-[#275342] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-4 sm:text-sm"
           >
           <WandSparkles className="size-4" />  {isGeneratingPrompt ? "Generating..." : "Generate Improvement Prompt"}
           </button>

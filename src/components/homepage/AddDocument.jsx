@@ -58,7 +58,7 @@ const AddDocument = () => {
   };
 
   return (
-    <section className="space-y-5 rounded-2xl border border-[#DCE6DE] bg-white p-5 shadow-sm">
+    <section className="min-w-0 space-y-5 rounded-2xl border border-[#DCE6DE] bg-white p-4 shadow-sm sm:p-5">
       {/* Section heading */}
       <div className="flex items-center gap-3">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6EDE7] text-sm font-bold text-[#193D32]">
@@ -76,20 +76,20 @@ const AddDocument = () => {
         <Tabs value={inputMode} onValueChange={handleTabChange}>
           <TabsList className="grid h-12 w-full grid-cols-2 rounded-xl bg-[#F7F8F5] p-1">
 
-            <TabsTrigger value="upload" className="gap-2 rounded-lg h-10 text-sm data-[state=active]:bg-white data-[state=active]:text-[#193D32] data-[state=active]:shadow-sm">
-              <Upload size={16} />
+            <TabsTrigger value="upload" className="h-10 gap-1 rounded-lg px-1 text-xs data-[state=active]:bg-white data-[state=active]:text-[#193D32] data-[state=active]:shadow-sm sm:gap-2 sm:px-2 sm:text-sm">
+              <Upload size={15} />
               Upload document
             </TabsTrigger>
 
-            <TabsTrigger value="paste" className="gap-2 rounded-lg h-10 text-sm data-[state=active]:bg-white data-[state=active]:text-[#193D32] data-[state=active]:shadow-sm">
-              <ClipboardPaste size={16} />
+            <TabsTrigger value="paste" className="h-10 gap-1 rounded-lg px-1 text-xs data-[state=active]:bg-white data-[state=active]:text-[#193D32] data-[state=active]:shadow-sm sm:gap-2 sm:px-2 sm:text-sm">
+              <ClipboardPaste size={15} />
               Paste text
             </TabsTrigger>
           </TabsList>
 
           {/* Upload tab */}
           <TabsContent value="upload" className="mt-5">
-            <div className="flex min-h-[350px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#C9D9CE] bg-[#F7F8F5] px-5 py-8 text-center transition-colors hover:border-[#477A62]">
+            <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#C9D9CE] bg-[#F7F8F5] px-4 py-8 text-center transition-colors hover:border-[#477A62] sm:min-h-[350px] sm:px-5">
               <div className="mb-4 flex h-15 w-15 items-center justify-center rounded-2xl bg-[#E6EDE7] text-[#477A62]">
                 <FileUp size={33} />
               </div>
@@ -127,7 +127,7 @@ const AddDocument = () => {
             value={pastedText}
             onChange={(e) => setPastedText(e.target.value)}
               placeholder="Paste your document content here..."
-              className="min-h-[320px] resize-y rounded-xl border-[#DCE6DE] bg-[#F7F8F5] p-4 text-sm text-[#193D32] placeholder:text-[#9AA69F] focus-visible:ring-[#477A62]"
+              className="min-h-[240px] resize-y rounded-xl border-[#DCE6DE] bg-[#F7F8F5] p-4 text-sm text-[#193D32] placeholder:text-[#9AA69F] focus-visible:ring-[#477A62] sm:min-h-[320px]"
             />
 
             <p className="text-right text-xs text-[#8A9890]">

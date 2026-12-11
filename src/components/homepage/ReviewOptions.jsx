@@ -129,7 +129,7 @@ const ReviewOptions = () => {
 
   }
   return (
-    <section className="space-y-5 bg-white border rounded-2xl border-[#DCE6DE] p-5 shadow-sm">
+    <section className="min-w-0 space-y-5 rounded-2xl border border-[#DCE6DE] bg-white p-4 shadow-sm sm:p-5">
       {/* Section heading */}
       <div className="flex items-center gap-3">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6EDE7] text-sm font-bold text-[#193D32]">

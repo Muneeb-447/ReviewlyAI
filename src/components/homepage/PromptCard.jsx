@@ -20,7 +20,7 @@ const PromptCard = ({
 }) => {
   return (
     <Dialog open={open} onOpenChange={setIsOpen}>
-      <DialogContent className="isolate gap-5 overflow-hidden rounded-2xl border border-[#DCE6DE] bg-[#FDFEFC] p-6 shadow-xl shadow-[#193D32]/10 sm:max-w-2xl">
+      <DialogContent className="isolate max-h-[calc(100dvh-2rem)] gap-4 overflow-y-auto rounded-2xl border border-[#DCE6DE] bg-[#FDFEFC] p-4 shadow-xl shadow-[#193D32]/10 sm:gap-5 sm:p-6 sm:max-w-2xl">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-12 -top-14 size-44 rounded-full border border-[#193D32]/10 bg-[#193D32]/[0.03]"
@@ -64,7 +64,7 @@ const PromptCard = ({
           />
         </div>
 
-        <DialogFooter className="relative z-10 -mx-6 -mb-6 rounded-b-2xl border-t border-[#DCE6DE] bg-[#F7F8F5] px-6 py-4">
+        <DialogFooter className="relative z-10 -mx-4 -mb-4 rounded-b-2xl border-t border-[#DCE6DE] bg-[#F7F8F5] px-4 py-4 sm:-mx-6 sm:-mb-6 sm:px-6">
           <Button
             variant="outline"
             onClick={() => setIsOpen(false)}
