@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { Check, FileText, Sparkles } from "lucide-react";
+import { useRef } from "react";
+import { Check, LoaderCircle, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 
 import useReviewStore from "@/store/reviewStore";
-import { file } from "zod";
 
 const categories = [
   "Assignment",
@@ -29,6 +28,8 @@ const focusOptions = [
 
 
 const ReviewOptions = () => {
+  const reviewRequestInProgress = useRef(false);
+
   // Zustand states
   const category = useReviewStore((state) => state.category);
   const focus = useReviewStore((state) => state.focusAreas);
@@ -38,6 +39,7 @@ const ReviewOptions = () => {
   const pastedText = useReviewStore((state) => state.pastedText);
   const inputMode = useReviewStore((state) => state.inputMode);
   const isLoading = useReviewStore((state) => state.isLoading);
+  const error = useReviewStore((state) => state.error);
 
   // Zustand actions
   const setCategory = useReviewStore((state) => state.setCategory);
@@ -68,6 +70,7 @@ const ReviewOptions = () => {
   const canReview = hasDocument && focus.length > 0;
 
   const handleReview = async () => {
+    if (reviewRequestInProgress.current) return;
 
     if (!hasDocument) {
       console.log("Please upload a document or paste some text.");
@@ -79,10 +82,11 @@ const ReviewOptions = () => {
       return;
     }
 
-    try {
+    reviewRequestInProgress.current = true;
+    setIsLoading(true);
+    setStoreError(null);
 
-      setIsLoading(true);
-      setStoreError(null);
+    try {
       const formData = new FormData();
 
       // Append review preferences
@@ -102,31 +106,44 @@ const ReviewOptions = () => {
       const response = await fetch("/api/review", {
         method: "POST",
         body: formData,
+        signal: AbortSignal.timeout(65000),
       });
 
-      const data = await response.json();
-
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to submit your document."
+        setStoreError(
+          data?.error?.message ||
+            data?.message ||
+            "We couldn't generate feedback for your document. Please try again."
         );
+        return;
+      }
+
+      if (!data?.success || !data?.data) {
+        setStoreError(
+          "We couldn't generate feedback for your document. Please try again."
+        );
+        return;
       }
 
       setReviewResult(data.data);
       setDocumentText(data.data.documentText);
-
-      console.log("API Response:", data);
-
     } catch (error) {
-      setStoreError(error.message);
-      console.error("Review error:", error);
-
+      setStoreError(
+        error?.name === "TimeoutError" || error?.name === "AbortError"
+          ? "The request took too long. Please try again."
+          : "We couldn't connect to the AI service. Check your connection and try again."
+      );
     } finally {
       setIsLoading(false);
+      reviewRequestInProgress.current = false;
     }
-
-
   }
   return (
     <section className="min-w-0 space-y-5 rounded-2xl border border-[#DCE6DE] bg-white p-4 shadow-sm sm:p-5">
@@ -244,9 +261,22 @@ const ReviewOptions = () => {
           onClick={handleReview}
           className="h-11 w-full gap-2 rounded-xl bg-[#193D32] text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#285344] disabled:cursor-not-allowed"
         >
-          <Sparkles size={17} />
-          {isLoading ? "Submitting..." : "Review my document"}
+          {isLoading ? (
+            <LoaderCircle size={17} className="animate-spin" aria-hidden="true" />
+          ) : (
+            <Sparkles size={17} aria-hidden="true" />
+          )}
+          {isLoading ? "Analyzing Document..." : "Review my document"}
         </Button>
+
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          >
+            {error}
+          </p>
+        )}
       </div>
     </section>
   );

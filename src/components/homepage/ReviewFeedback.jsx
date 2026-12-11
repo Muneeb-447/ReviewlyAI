@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import useReviewStore from "@/store/reviewStore";
 import { exportReview } from "@/lib/utils/export-review";
@@ -11,9 +11,11 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import {WandSparkles} from 'lucide-react'
+import { LoaderCircle, WandSparkles } from "lucide-react";
 import PromptCard from '@/components/homepage/PromptCard'
 const ReviewFeedback = () => {
+  const promptRequestInProgress = useRef(false);
+
   const reviewResult = useReviewStore((state) => state.reviewResult);
   const documentText = useReviewStore((state) => state.documentText);
   const category = useReviewStore((state) => state.category);
@@ -33,6 +35,9 @@ const ReviewFeedback = () => {
   const formatTitle = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 
   async function handleGeneratePrompt() {
+    if (promptRequestInProgress.current) return;
+
+    promptRequestInProgress.current = true;
     setIsGeneratingPrompt(true);
     setPromptError("");
 
@@ -47,21 +52,45 @@ const ReviewFeedback = () => {
           documentText,
           category,
         }),
+        signal: AbortSignal.timeout(65000),
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to generate prompt.");
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
       }
 
-      setGeneratedPrompt(data.data.prompt);
+      if (!response.ok) {
+        setPromptError(
+          data?.error?.message ||
+            data?.message ||
+            "We couldn't generate an improvement prompt. Please try again."
+        );
+        return;
+      }
+
+      const prompt = data?.data?.prompt;
+      if (!data?.success || typeof prompt !== "string" || !prompt.trim()) {
+        setPromptError(
+          "We couldn't generate an improvement prompt. Please try again."
+        );
+        return;
+      }
+
+      setGeneratedPrompt(prompt.trim());
       setIsCopied(false);
       setIsPromptDialogOpen(true);
     } catch (error) {
-      setPromptError(error.message);
+      setPromptError(
+        error?.name === "TimeoutError" || error?.name === "AbortError"
+          ? "The request took too long. Please try again."
+          : "We couldn't connect to the AI service. Check your connection and try again."
+      );
     } finally {
       setIsGeneratingPrompt(false);
+      promptRequestInProgress.current = false;
     }
   }
 
@@ -104,13 +133,21 @@ const ReviewFeedback = () => {
             disabled={isGeneratingPrompt}
             className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#193D32] px-3 text-xs font-semibold text-white transition hover:bg-[#275342] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-4 sm:text-sm"
           >
-          <WandSparkles className="size-4" />  {isGeneratingPrompt ? "Generating..." : "Generate Improvement Prompt"}
+          {isGeneratingPrompt ? (
+            <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <WandSparkles className="size-4" aria-hidden="true" />
+          )}
+          {isGeneratingPrompt ? "Generating Prompt..." : "Generate Improvement Prompt"}
           </button>
         </div>
       </div>
 
       {promptError && (
-        <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">
+        <p
+          role="alert"
+          className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+        >
           {promptError}
         </p>
       )}

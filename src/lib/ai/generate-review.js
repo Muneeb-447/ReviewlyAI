@@ -12,6 +12,7 @@ export async function generateReview({
 }) {
   const { output } = await generateText({
     model: gemini,
+    abortSignal: AbortSignal.timeout(60000),
 
     output: Output.object({
       schema: reviewResponseSchema,
@@ -85,5 +86,13 @@ export async function generateReview({
     temperature: 0.2,
   });
 
-  return output;
+  const result = reviewResponseSchema.safeParse(output);
+
+  if (!result.success) {
+    const error = new Error("The generated review did not match the required schema.");
+    error.name = "InvalidAIOutputError";
+    throw error;
+  }
+
+  return result.data;
 }

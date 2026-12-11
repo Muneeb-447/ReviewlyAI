@@ -9,6 +9,7 @@ export async function generateImprovementPrompt({
 }) {
   const { text } = await generateText({
     model: gemini,
+    abortSignal: AbortSignal.timeout(60000),
 
     system: `
       You are an expert prompt engineer.
@@ -59,5 +60,11 @@ export async function generateImprovementPrompt({
     temperature: 0.3,
   });
 
-  return text;
+  if (typeof text !== "string" || !text.trim()) {
+    const error = new Error("The generated improvement prompt was empty.");
+    error.name = "InvalidAIOutputError";
+    throw error;
+  }
+
+  return text.trim();
 }
