@@ -1,10 +1,11 @@
 import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 
 export async function extractText(file) {
   const buffer = Buffer.from(await file.arrayBuffer());
 
   if (file.type === "application/pdf") {
+    const { PDFParse } = await import("pdf-parse");
+
     const parser = new PDFParse({ data: buffer });
 
     try {
